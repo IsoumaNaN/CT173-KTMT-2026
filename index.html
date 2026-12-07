@@ -74,8 +74,8 @@ main{flex:1;min-width:0;padding:32px 40px 80px}
 .badge{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:20px;margin-left:8px;vertical-align:middle}
 .badge.gk{background:var(--f-rs);color:var(--green2)}
 .badge.ck{background:var(--f-rd);color:var(--red)}
-.tabs{display:flex;gap:4px;border-bottom:2px solid var(--rule);margin-bottom:22px;position:sticky;top:56px;background:var(--paper);z-index:5;padding-top:6px}
-.tab{font:600 15px var(--sans);background:none;border:0;padding:10px 16px;color:var(--ink2);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px}
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--rule);margin-bottom:22px;position:sticky;top:56px;background:var(--paper);z-index:5;padding-top:6px;overflow-x:auto;scrollbar-width:thin}
+.tab{flex:none;white-space:nowrap;font:600 15px var(--sans);background:none;border:0;padding:10px 16px;color:var(--ink2);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px}
 .tab.on{color:var(--ink);border-color:var(--green)}
 .pane{display:none}
 .pane.on{display:block}
@@ -257,7 +257,7 @@ input.m{font-family:var(--mono)}
   <a href="#c6" data-v="c6" data-exam="ck"><small>Ch.6</small>Bộ nhớ và cache</a>
   <h4>Luyện tập</h4>
   <a href="#methods" data-v="methods"><small>Cách làm</small>Các dạng bài và cách giải</a>
-  <a href="#hw" data-v="hw"><small>Bài tập</small>Bài tập thầy giao (Ch.1–4)</a>
+  <a href="#hw" data-v="hw"><small>Bài tập</small>Bài tập thầy giao (Ch.1–6)</a>
   <a href="#exam" data-v="exam"><small>Đề thi</small>Đề cuối kì và luyện dạng</a>
   <a href="#quiz" data-v="quiz"><small>Quiz</small>Trắc nghiệm</a>
   <a href="#tools" data-v="tools"><small>Công cụ</small>Tự kiểm tra đáp án</a>
@@ -1351,6 +1351,29 @@ sw  $t5, 16($t0)</pre>
 <details><summary>Xem lời giải</summary>
 <p>Xung đột <b>cấu trúc</b> ở chu kỳ 4: lệnh 1 ở MEM (đọc dữ liệu) trong khi lệnh 4 ở IF (đọc lệnh) cùng dùng một bộ nhớ.</p>
 </details></div>
+<div class="ex">
+<p class="ex-q"><b>Bài 7.</b> Bộ xử lý pipeline có CPI lý tưởng bằng 1 cho các lệnh bình thường. Lệnh rẽ nhánh chiếm <b>20%</b> tổng số lệnh thực thi và mỗi lệnh rẽ nhánh gây <b>2 chu kỳ ngưng ống</b>. Tính CPI mới và đánh giá ảnh hưởng hiệu năng.</p>
+<details><summary>Xem lời giải</summary>
+<p>CPI<sub>mới</sub> = CPI<sub>gốc</sub> + (tỉ lệ nhánh × số chu kỳ ngưng mỗi nhánh) = 1 + 0,20 × 2 = <b>1,40</b>.</p>
+<p>(Kiểm tra theo trọng số: 0,80 × 1 + 0,20 × 3 = 0,80 + 0,60 = 1,40.)</p>
+<p>Ảnh hưởng: CPI và thời gian thực thi <b>tăng 40%</b>; thông lượng giảm còn 1 / 1,40 ≈ <b>71,43%</b> so với lý tưởng.</p>
+</details></div>
+<div class="ex">
+<p class="ex-q"><b>Bài 8.</b> Thời gian các công đoạn MIPS: IF = 200 ps, ID = 150 ps, EX = 300 ps, MEM = 400 ps, WB = 100 ps. a) Chu kỳ đồng hồ khi không có và có ống dẫn? b) Thời gian thực thi lệnh <code>lw</code> ở mỗi thiết kế? c) Chia đôi một công đoạn thì chọn công đoạn nào, chu kỳ pipeline mới bằng bao nhiêu?</p>
+<details><summary>Xem lời giải</summary>
+<p><b>a)</b> Không ống dẫn: 200 + 150 + 300 + 400 + 100 = <b>1150 ps</b>. Có ống dẫn: max(200, 150, 300, 400, 100) = <b>400 ps</b> (MEM).</p>
+<p><b>b)</b> Lệnh <code>lw</code> dùng đủ 5 công đoạn ⇒ không ống dẫn: <b>1150 ps</b>; có ống dẫn: 5 × 400 = <b>2000 ps</b>.</p>
+<p><b>c)</b> Chọn chia công đoạn dài nhất là <b>MEM (400 ps → hai tầng 200 ps)</b>. Thời gian 6 tầng mới: 200, 150, 300, 200, 200, 100 ps ⇒ chu kỳ pipeline mới = max = <b>300 ps</b> (lúc này bị giới hạn bởi EX).</p>
+</details></div>
+<div class="ex">
+<p class="ex-q"><b>Bài 9.</b> Cho 3 chuỗi lệnh: (1) <code>lw $s0, 0($t0)</code>; <code>sub $s1, $s0, $t1</code> · (2) <code>add $t0, $s1, $s2</code>; <code>ori $t1, $s3, 4</code>; <code>sub $t2, $t0, $s4</code> · (3) <code>addi $t0, $s0, 1</code>; <code>addi $t0, $s0, 2</code>; <code>addi $t1, $s0, 3</code>. Chuỗi nào bắt buộc ngưng ống, chuỗi nào chỉ cần forwarding, chuỗi nào không cần cả hai?</p>
+<details><summary>Xem lời giải</summary>
+<ul>
+<li><b>Chuỗi (1):</b> RAW dạng <b>load‑use</b> trên <code>$s0</code> ở hai lệnh liền kề ⇒ <b>bắt buộc ngưng 1 chu kỳ</b> ngay cả khi có forwarding (MEM → EX).</li>
+<li><b>Chuỗi (2):</b> RAW trên <code>$t0</code> giữa lệnh 1 và lệnh 3 (cách 1 lệnh) ⇒ không có forwarding mất 1 stall; <b>tránh ngưng chỉ bằng forwarding</b> (MEM → EX, 0 stall).</li>
+<li><b>Chuỗi (3):</b> mọi lệnh chỉ đọc <code>$s0</code>, không có RAW (lệnh 1 và 2 cùng ghi <code>$t0</code> là WAW, không gây xung đột trên pipeline MIPS 5 tầng) ⇒ <b>không cần ngưng và không cần forwarding</b>.</li>
+</ul>
+</details></div>
 </div>
 </section>
 
@@ -1473,6 +1496,42 @@ Liên kết toàn phần: đặt ở bất kỳ dòng nào
 <details><summary>Xem lời giải</summary>
 <p>AMAT = 1 + 0,05 × 60 = <b>4 ns</b>.</p>
 </details></div>
+<div class="ex">
+<p class="ex-q"><b>Bài 7.</b> Cache ánh xạ trực tiếp có <b>4 dòng</b>, mỗi dòng <b>2 từ nhớ</b>, ban đầu rỗng. Chuỗi địa chỉ 32 bit của các <b>từ nhớ</b>: <b>0x01, 0x14, 0x00, 0x15, 0x09, 0x1c, 0x08, 0x1d</b>. Xác định nhị phân, Tag, Index, Hit/Miss và tỉ lệ Hit/Miss.</p>
+<details><summary>Xem lời giải</summary>
+<p>Địa chỉ từ nhớ: Word offset = log₂2 = <b>1 bit</b> (bit 0); Index = log₂4 = <b>2 bit</b> (bit 2–1); Tag = 32 − 3 = <b>29 bit</b> (bit 31–3; 24 bit cao đều là 0).</p>
+<div class="tblwrap" tabindex="0"><table class="sim cache">
+<tr><th>#</th><th>Hex (Dec)</th><th>Nhị phân 8 bit thấp (Tag<sub>5b</sub> · Idx<sub>2b</sub> · Off<sub>1b</sub>)</th><th>Tag</th><th>Index</th><th>Hit/Miss</th><th>Ghi chú</th></tr>
+<tr><td>1</td><td class="m">0x01 (1)</td><td class="m">00000 · 00 · 1</td><td class="m">0</td><td class="m">0 (00)</td><td class="miss">Miss</td><td>Nạp từ 0x00–0x01 vào dòng 0</td></tr>
+<tr><td>2</td><td class="m">0x14 (20)</td><td class="m">00010 · 10 · 0</td><td class="m">2</td><td class="m">2 (10)</td><td class="miss">Miss</td><td>Nạp từ 0x14–0x15 vào dòng 2</td></tr>
+<tr><td>3</td><td class="m">0x00 (0)</td><td class="m">00000 · 00 · 0</td><td class="m">0</td><td class="m">0 (00)</td><td class="hit">Hit</td><td>Trùng Tag 0 tại dòng 0</td></tr>
+<tr><td>4</td><td class="m">0x15 (21)</td><td class="m">00010 · 10 · 1</td><td class="m">2</td><td class="m">2 (10)</td><td class="hit">Hit</td><td>Trùng Tag 2 tại dòng 2</td></tr>
+<tr><td>5</td><td class="m">0x09 (9)</td><td class="m">00001 · 00 · 1</td><td class="m">1</td><td class="m">0 (00)</td><td class="miss">Miss</td><td>Dòng 0: thay Tag 0 bằng 1 (0x08–0x09)</td></tr>
+<tr><td>6</td><td class="m">0x1c (28)</td><td class="m">00011 · 10 · 0</td><td class="m">3</td><td class="m">2 (10)</td><td class="miss">Miss</td><td>Dòng 2: thay Tag 2 bằng 3 (0x1c–0x1d)</td></tr>
+<tr><td>7</td><td class="m">0x08 (8)</td><td class="m">00001 · 00 · 0</td><td class="m">1</td><td class="m">0 (00)</td><td class="hit">Hit</td><td>Trùng Tag 1 tại dòng 0</td></tr>
+<tr><td>8</td><td class="m">0x1d (29)</td><td class="m">00011 · 10 · 1</td><td class="m">3</td><td class="m">2 (10)</td><td class="hit">Hit</td><td>Trùng Tag 3 tại dòng 2</td></tr>
+</table></div>
+<p class="simres">Tỉ lệ Hit = 4 / 8 = <b>50%</b> · Tỉ lệ Miss = 4 / 8 = <b>50%</b>.</p>
+</details></div>
+<div class="ex">
+<p class="ex-q"><b>Bài 8.</b> Cache ánh xạ trực tiếp phân chia địa chỉ byte 32 bit: <b>Tag: 31–8 · Index: 7–4 · Offset: 3–0</b>. a) Kích thước dòng cache theo từ nhớ? b) Số dòng cache? c) Với chuỗi địa chỉ byte: <b>0x00, 0x0C, 0x44, 0x104, 0x48, 0x08, 0x140, 0x14C</b>, tìm Tag, Index, Offset, Hit/Miss và các byte bị thay thế (nếu có).</p>
+<details><summary>Xem lời giải</summary>
+<p><b>a)</b> Offset 4 bit (3–0) ⇒ dòng cache = 2<sup>4</sup> = 16 byte = 16 / 4 = <b>4 từ nhớ</b>.</p>
+<p><b>b)</b> Index 4 bit (7–4) ⇒ 2<sup>4</sup> = <b>16 dòng cache</b>.</p>
+<p><b>c)</b> Mỗi block chứa 16 byte (<code>Block×16 … Block×16 + 15</code>):</p>
+<div class="tblwrap" tabindex="0"><table class="sim cache">
+<tr><th>#</th><th>Hex (Dec)</th><th>Tag</th><th>Index</th><th>Offset</th><th>Hit/Miss</th><th>Các byte bị thay thế (nếu có) / Nạp mới</th></tr>
+<tr><td>1</td><td class="m">0x000 (0)</td><td class="m">0</td><td class="m">0</td><td class="m">0</td><td class="miss">Miss</td><td>Dòng 0 trống; nạp byte 0–15 (0x00–0x0F)</td></tr>
+<tr><td>2</td><td class="m">0x00C (12)</td><td class="m">0</td><td class="m">0</td><td class="m">12</td><td class="hit">Hit</td><td>— (trong byte 0–15 tại dòng 0)</td></tr>
+<tr><td>3</td><td class="m">0x044 (68)</td><td class="m">0</td><td class="m">4</td><td class="m">4</td><td class="miss">Miss</td><td>Dòng 4 trống; nạp byte 64–79 (0x40–0x4F)</td></tr>
+<tr><td>4</td><td class="m">0x104 (260)</td><td class="m">1</td><td class="m">0</td><td class="m">4</td><td class="miss">Miss</td><td><b>Thay byte 0–15 (0x00–0x0F)</b> bằng byte 256–271 (0x100–0x10F)</td></tr>
+<tr><td>5</td><td class="m">0x048 (72)</td><td class="m">0</td><td class="m">4</td><td class="m">8</td><td class="hit">Hit</td><td>— (trong byte 64–79 tại dòng 4)</td></tr>
+<tr><td>6</td><td class="m">0x008 (8)</td><td class="m">0</td><td class="m">0</td><td class="m">8</td><td class="miss">Miss</td><td><b>Thay byte 256–271 (0x100–0x10F)</b> bằng byte 0–15 (0x00–0x0F)</td></tr>
+<tr><td>7</td><td class="m">0x140 (320)</td><td class="m">1</td><td class="m">4</td><td class="m">0</td><td class="miss">Miss</td><td><b>Thay byte 64–79 (0x40–0x4F)</b> bằng byte 320–335 (0x140–0x14F)</td></tr>
+<tr><td>8</td><td class="m">0x14C (332)</td><td class="m">1</td><td class="m">4</td><td class="m">12</td><td class="hit">Hit</td><td>— (trong byte 320–335 tại dòng 4)</td></tr>
+</table></div>
+<p class="simres">Hit = 3 / 8 (<b>37,5%</b>), Miss = 5 / 8 (<b>62,5%</b>).</p>
+</details></div>
 </div>
 </section>
 
@@ -1546,10 +1605,10 @@ Exit:</pre></td></tr>
 <section class="view" id="v-hw">
 <header class="chap-head">
   <p class="chap-no">Luyện tập</p>
-  <h2>Bài tập thầy giao (chương 1–4)</h2>
-  <p class="chap-src">Nguồn: BaiTap_Chuong1, BaiTap_Chuong2_v1, BaiTap_Chuong3, Bai tap Chương 4. Bấm từng bài để xem lời giải.</p>
+  <h2>Bài tập thầy giao (chương 1–6)</h2>
+  <p class="chap-src">Nguồn: BaiTap_Chuong1, BaiTap_Chuong2_v1, BaiTap_Chuong3, Bai tap Chương 4, Bài tập chương 5, Bài tập chương 6 (giáo trình KTMT – CTU). Bấm từng bài để xem lời giải.</p>
 </header>
-<div class="tabs" role="tablist"><button class="tab on" data-t="h1">Chương 1</button><button class="tab" data-t="h2">Chương 2</button><button class="tab" data-t="h3">Chương 3</button><button class="tab" data-t="h4">Chương 4</button></div>
+<div class="tabs" role="tablist"><button class="tab on" data-t="h1">Chương 1</button><button class="tab" data-t="h2">Chương 2</button><button class="tab" data-t="h3">Chương 3</button><button class="tab" data-t="h4">Chương 4</button><button class="tab" data-t="h5">Chương 5</button><button class="tab" data-t="h6">Chương 6</button></div>
 
 <!-- ---------------- CHƯƠNG 1 ---------------- -->
 <div class="pane on" data-p="h1">
@@ -1825,6 +1884,220 @@ Exit:</pre>
 <details><summary>Xem lời giải</summary><div class="hw-dp" data-w="0x01098020"></div>
 <p class="note">Với lệnh R‑type, khối Add thứ hai vẫn tính từ 16 bit thấp của lệnh (1000 0000 0010 0000, sign‑extend là số âm −32736) nên ra một giá trị lạ, nhưng MUX PCSrc không chọn nó vì Branch = 0.</p></details></div>
 </div>
+
+<!-- ---------------- CHƯƠNG 5 ---------------- -->
+<div class="pane" data-p="h5">
+<div class="ex"><p class="ex-q"><b>Bài 1.</b> Hãy cho biết số chu kỳ tối thiểu cần để thực thi <b>n</b> lệnh trên bộ xử lý với tổng số ống <b>k</b> tầng? Giải thích công thức tính toán.</p>
+<details><summary>Xem lời giải</summary>
+<div class="formula big">Số chu kỳ tối thiểu = <b>k + n − 1</b> &nbsp; (với n ≥ 1)</div>
+<p><b>Giải thích:</b> trong điều kiện lý tưởng (không có xung đột / không có chu kỳ ngưng ống):</p>
+<ul>
+<li>Lệnh thứ 1 bắt đầu nạp ở chu kỳ 1 và phải đi lần lượt qua đủ <b>k tầng</b> của ống dẫn mới hoàn tất ⇒ mất đúng <b>k chu kỳ</b> (lấp đầy ống dẫn).</li>
+<li>Từ sau chu kỳ k trở đi, nhờ các lệnh thực thi chồng lấn (mỗi chu kỳ tiếp theo nạp thêm 1 lệnh mới vào tầng đầu và hoàn tất 1 lệnh ở tầng cuối), <b>n − 1 lệnh còn lại</b> hoàn tất với tốc độ <b>1 lệnh / chu kỳ</b> ⇒ cần thêm <b>n − 1 chu kỳ</b>.</li>
+<li>Tổng số chu kỳ tối thiểu = k + (n − 1) = <b>k + n − 1</b>.</li>
+</ul>
+<p class="note">Ví dụ với pipeline MIPS k = 5 tầng: chạy n = 1 lệnh cần 5 chu kỳ; chạy n = 4 lệnh cần 5 + 4 − 1 = 8 chu kỳ; khi n rất lớn, CPI trung bình = (k + n − 1)/n → 1.</p>
+</details></div>
+
+<div class="ex"><p class="ex-q"><b>Bài 2.</b> Hãy ước lượng ảnh hưởng lên số chu kỳ xung đồng hồ để thực thi một lệnh (CPI) gây ra bởi sự ngưng ống dẫn do các lệnh rẽ nhánh. Biết rằng tất cả các chỉ thị khác có CPI là <b>1</b>. Số lượng lệnh rẽ nhánh chiếm <b>17%</b> tổng số lệnh thực thi, và mỗi lệnh rẽ nhánh gây ra <b>một chu kỳ ngưng ống</b>.</p>
+<details><summary>Xem lời giải</summary>
+<p><b>Dữ kiện:</b> CPI lý tưởng (các lệnh không rẽ nhánh) = 1; tỉ lệ lệnh rẽ nhánh = 17% = 0,17; mỗi lệnh rẽ nhánh tốn thêm 1 chu kỳ ngưng ống (tức CPI của mỗi lệnh rẽ nhánh = 1 + 1 = 2).</p>
+<div class="formula">CPI<sub>mới</sub> = CPI<sub>cơ bản</sub> + (Tỉ lệ lệnh rẽ nhánh × Số chu kỳ ngưng mỗi nhánh)<br>CPI<sub>mới</sub> = 1 + 0,17 × 1 = <b>1,17</b></div>
+<p>Hoặc tính theo trung bình có trọng số: (1 − 0,17) × 1 + 0,17 × 2 = 0,83 + 0,34 = <b>1,17</b>.</p>
+<p><b>Kết luận ảnh hưởng:</b> CPI tăng thêm 0,17 chu kỳ/lệnh (tức <b>tăng 17%</b> so với trường hợp không ngưng ống, CPI = 1). Do đó thời gian thực thi chương trình tăng 17% và thông lượng (hiệu suất) giảm còn 1 / 1,17 ≈ <b>85,47%</b> so với lý tưởng.</p>
+</details></div>
+
+<div class="ex"><p class="ex-q"><b>Bài 3.</b> Cho ba chuỗi mã lệnh sau đây:</p>
+<div class="tblwrap" tabindex="0"><table>
+<tr><th>Chuỗi mã lệnh 1</th><th>Chuỗi mã lệnh 2</th><th>Chuỗi mã lệnh 3</th></tr>
+<tr>
+<td><pre>lw  $t0, 0($t0)
+add $t1, $t0, $t0</pre></td>
+<td><pre>add  $t1, $t0, $t0
+addi $t2, $t0, #5
+addi $t4, $t1, #5</pre></td>
+<td><pre>addi $t1, $t0, #1
+addi $t2, $t0, #2
+addi $t3, $t0, #2
+addi $t3, $t0, #4
+addi $t5, $t0, #5</pre></td>
+</tr>
+</table></div>
+<p>Đối với mỗi chuỗi lệnh hãy cho biết rằng ống dẫn thực thi nó <b>phải bị ngưng không</b>, <b>có thể tránh bị ngưng chỉ sử dụng kỹ thuật nhìn trước (forwarding)</b>, hoặc <b>có thể thực thi mà không bị ngưng hay cần dùng kỹ thuật nhìn trước</b>.</p>
+<details><summary>Xem lời giải</summary>
+<p><b>1) Chuỗi mã lệnh 1:</b> <code>lw $t0, 0($t0)</code> → <code>add $t1, $t0, $t0</code></p>
+<ul>
+<li>Phân tích: lệnh 1 (<code>lw</code>) ghi <code>$t0</code>, lệnh 2 (<code>add</code>) đọc ngay <code>$t0</code> ⇒ xung đột dữ liệu <b>RAW dạng load‑use</b>.</li>
+<li>Dữ liệu đọc từ bộ nhớ của <code>lw</code> chỉ có ở cuối tầng <b>MEM</b> (chu kỳ 4), trong khi <code>add</code> cần <code>$t0</code> ở đầu tầng <b>EX</b> (chu kỳ 4 nếu không ngưng).</li>
+<li>⇒ <b>Kết luận: Ống dẫn PHẢI bị ngưng</b> (tối thiểu <b>1 chu kỳ stall</b> ngay cả khi có forwarding MEM → EX; nếu không có forwarding thì ngưng 2 chu kỳ).</li>
+</ul>
+<div class="tblwrap" tabindex="0"><table class="pipe"><tr><th>Có forwarding</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr>
+<tr><td class="m" style="text-align:left">lw $t0, 0($t0)</td><td>IF</td><td>ID</td><td>EX</td><td class="hl">MEM</td><td>WB</td><td></td><td></td></tr>
+<tr><td class="m" style="text-align:left">add $t1, $t0, $t0</td><td></td><td>IF</td><td>ID</td><td class="st">stall</td><td class="hl">EX</td><td>MEM</td><td>WB</td></tr></table></div>
+
+<p><b>2) Chuỗi mã lệnh 2:</b> <code>add $t1, $t0, $t0</code> → <code>addi $t2, $t0, #5</code> → <code>addi $t4, $t1, #5</code></p>
+<ul>
+<li>Phân tích: lệnh 1 ghi <code>$t1</code>; lệnh 2 chỉ đọc <code>$t0</code> (độc lập); lệnh 3 đọc <code>$t1</code> (cách lệnh 1 một lệnh) ⇒ xung đột dữ liệu <b>RAW</b> trên <code>$t1</code> giữa lệnh 1 và lệnh 3.</li>
+<li>Nếu không forwarding: lệnh 3 đọc <code>$t1</code> ở ID (chu kỳ 4) trước khi lệnh 1 ghi WB (chu kỳ 5) ⇒ phải ngưng 1 chu kỳ.</li>
+<li>Nếu có forwarding: giá trị <code>$t1</code> nằm trong thanh ghi pipeline <code>MEM/WB</code> ở cuối chu kỳ 4 và được chuyển tiếp thẳng (<b>MEM → EX</b>) vào tầng EX của lệnh 3 ở chu kỳ 5 ⇒ <b>0 stall</b>.</li>
+<li>⇒ <b>Kết luận: Có thể tránh bị ngưng chỉ bằng kỹ thuật nhìn trước (forwarding)</b>.</li>
+</ul>
+<div class="tblwrap" tabindex="0"><table class="pipe"><tr><th>Có forwarding</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr>
+<tr><td class="m" style="text-align:left">add $t1, $t0, $t0</td><td>IF</td><td>ID</td><td>EX</td><td class="hl">MEM</td><td>WB</td><td></td><td></td></tr>
+<tr><td class="m" style="text-align:left">addi $t2, $t0, #5</td><td></td><td>IF</td><td>ID</td><td>EX</td><td>MEM</td><td>WB</td><td></td></tr>
+<tr><td class="m" style="text-align:left">addi $t4, $t1, #5</td><td></td><td></td><td>IF</td><td>ID</td><td class="hl">EX</td><td>MEM</td><td>WB</td></tr></table></div>
+
+<p><b>3) Chuỗi mã lệnh 3:</b> 5 lệnh <code>addi</code> lần lượt ghi <code>$t1, $t2, $t3, $t3, $t5</code> từ <code>$t0</code></p>
+<ul>
+<li>Phân tích: cả 5 lệnh đều chỉ <b>đọc</b> <code>$t0</code> và không có lệnh nào ghi vào <code>$t0</code> ⇒ <b>không có bất kỳ phụ thuộc RAW nào</b>.</li>
+<li>Lệnh 3 và lệnh 4 cùng ghi vào <code>$t3</code> là phụ thuộc <b>WAW</b>; trong pipeline MIPS 5 tầng thực thi theo thứ tự (ghi tuần tự ở tầng WB), WAW <b>không gây xung đột</b>.</li>
+<li>⇒ <b>Kết luận: Có thể thực thi mà không bị ngưng và không cần dùng kỹ thuật nhìn trước (forwarding)</b> (0 stall, tổng 5 + 5 − 1 = 9 chu kỳ).</li>
+</ul>
+</details></div>
+
+<div class="ex"><p class="ex-q"><b>Bài 4.</b> Cho thời gian các công đoạn thực thi lệnh như sau:</p>
+<div class="tblwrap" tabindex="0"><table class="ctrl">
+<tr><th>IF</th><th>ID</th><th>EX</th><th>MEM</th><th>WB</th></tr>
+<tr><td>250 ps</td><td>350 ps</td><td>150 ps</td><td>300 ps</td><td>200 ps</td></tr>
+</table></div>
+<p>a) Hãy cho biết chu kỳ đồng hồ trong bộ xử lý có ống dẫn và không có ống dẫn.<br>
+b) Hãy cho biết thời gian thực thi <code>lw</code> trong bộ xử lý có ống dẫn và không có ống dẫn.<br>
+c) Nếu có thể chia một công đoạn thành hai công đoạn, mỗi công đoạn mới có thời gian thực hiện bằng nửa thời gian công đoạn ban đầu, bạn sẽ chọn chia công đoạn nào và cho biết chu kỳ đồng hồ mới của bộ xử lý?</p>
+<details><summary>Xem lời giải</summary>
+<p><b>a) Chu kỳ đồng hồ (Clock cycle time):</b></p>
+<ul>
+<li><b>Không có ống dẫn (đơn chu kỳ):</b> chu kỳ phải đủ cho lệnh dài nhất đi qua cả 5 công đoạn:<br>
+T<sub>không pipeline</sub> = 250 + 350 + 150 + 300 + 200 = <b>1250 ps</b>.</li>
+<li><b>Có ống dẫn (pipeline):</b> chu kỳ bị giới hạn bởi công đoạn chậm nhất (dài nhất):<br>
+T<sub>pipeline</sub> = max(250, 350, 150, 300, 200) = <b>350 ps</b> (công đoạn ID).</li>
+</ul>
+<p><b>b) Thời gian thực thi (latency) lệnh <code>lw</code>:</b></p>
+<ul>
+<li>Lệnh <code>lw</code> sử dụng đủ cả 5 công đoạn (IF → ID → EX → MEM → WB).</li>
+<li><b>Không có ống dẫn:</b> 250 + 350 + 150 + 300 + 200 = <b>1250 ps</b> (1 chu kỳ).</li>
+<li><b>Có ống dẫn:</b> 5 tầng × 350 ps/tầng = <b>1750 ps</b> (5 chu kỳ).</li>
+</ul>
+<p class="note">Nhận xét: thời gian hoàn tất một lệnh <code>lw</code> đơn lẻ trong pipeline dài hơn đơn chu kỳ (1750 ps &gt; 1250 ps) do các tầng không cân bằng, nhưng thông lượng tăng 1250 / 350 ≈ 3,57 lần khi chạy nhiều lệnh.</p>
+<p><b>c) Chia một công đoạn thành hai công đoạn:</b></p>
+<ul>
+<li>Để giảm chu kỳ đồng hồ pipeline, bắt buộc phải chia công đoạn dài nhất (nút cổ chai): chọn công đoạn <b>ID (350 ps)</b>.</li>
+<li>Sau khi chia, ID trở thành hai công đoạn mới (ID1, ID2), mỗi công đoạn mất 350 / 2 = <b>175 ps</b>.</li>
+<li>Thời gian 6 công đoạn mới là: IF = 250 ps, ID1 = 175 ps, ID2 = 175 ps, EX = 150 ps, MEM = 300 ps, WB = 200 ps.</li>
+<li>Chu kỳ đồng hồ mới của bộ xử lý có ống dẫn: max(250, 175, 175, 150, 300, 200) = <b>300 ps</b> (lúc này công đoạn dài nhất là MEM).</li>
+</ul>
+<p class="note">Với bộ xử lý không có ống dẫn, việc chia một công đoạn không làm thay đổi tổng thời gian nên chu kỳ vẫn là 1250 ps.</p>
+</details></div>
+
+<div class="ex"><p class="ex-q"><b>Câu 5.</b> Bộ xử lý MIPS cần thực thi các lệnh sau:</p>
+<pre>sub $t0, $t1, $t2
+lw  $t3, 4($t0)
+add $s0, $t3, $t4</pre>
+<p>Với thiết kế Pipeline, hãy chỉ ra các xung đột (nếu có) và cách giải quyết xung đột trong cả hai trường hợp có kỹ thuật nhìn trước (Forwarding) và không có kỹ thuật nhìn trước (Forwarding).</p>
+<details><summary>Xem lời giải</summary>
+<div class="hw-pipe" data-lines="sub $t0, $t1, $t2|lw $t3, 4($t0)|add $s0, $t3, $t4"></div>
+</details></div>
+</div>
+
+<!-- ---------------- CHƯƠNG 6 ---------------- -->
+<div class="pane" data-p="h6">
+<div class="ex"><p class="ex-q"><b>Bài 1.</b> Xét đoạn chương trình làm tính trên ma trận viết bằng ngôn ngữ lập trình C, trong đó các phần tử trong cùng một dòng được lưu trữ liền kề nhau trong bộ nhớ. Giả định rằng mỗi từ nhớ là một số nguyên 32 bit.</p>
+<pre>for (I = 0; I &lt; 8; I++)
+  for (J = 0; J &lt; 8000; J++)
+    A[I][J] = B[I][0] + A[J][I];</pre>
+<p>a. Có bao nhiêu số nguyên 32 bit có thể được lưu trữ trong một dòng cache 16 byte?<br>
+b. Các tham chiếu đến biến nào thể hiện tính cục bộ thời gian?<br>
+c. Các tham chiếu đến biến nào thể hiện tính cục bộ không gian?</p>
+<details><summary>Xem lời giải</summary>
+<p><b>a)</b> Mỗi số nguyên 32 bit chiếm 32 / 8 = 4 byte (1 từ nhớ). Một dòng cache 16 byte lưu trữ được:</p>
+<p>16 / 4 = <b>4 số nguyên 32 bit</b>.</p>
+<p><b>b) Tính cục bộ thời gian (temporal locality):</b></p>
+<ul>
+<li>Biến chỉ số vòng lặp <b><code>I</code></b> và <b><code>J</code></b>: được truy xuất và cập nhật liên tục trong suốt quá trình lặp.</li>
+<li>Phần tử <b><code>B[I][0]</code></b>: với mỗi giá trị cố định của <code>I</code>, đúng cùng một phần tử <code>B[I][0]</code> được đọc đi đọc lại 8000 lần liên tiếp trong vòng lặp <code>J</code>.</li>
+</ul>
+<p><b>c) Tính cục bộ không gian (spatial locality):</b></p>
+<ul>
+<li><b><code>A[I][J]</code></b>: mảng trong C lưu theo dòng (row‑major); khi vòng lặp trong tăng <code>J</code> từ 0 → 7999 (<code>I</code> cố định), các phần tử <code>A[I][0], A[I][1], A[I][2], …</code> nằm liền kề nhau trong bộ nhớ ⇒ khai thác tốt các từ nhớ nằm chung một dòng cache.</li>
+</ul>
+<p class="note">Lưu ý: <code>A[J][I]</code> có chỉ số dòng <code>J</code> thay đổi ở vòng lặp trong nên mỗi lần lặp nhảy cách cả một dòng bộ nhớ ⇒ <b>không</b> có tính cục bộ không gian.</p>
+</details></div>
+
+<div class="ex"><p class="ex-q"><b>Bài 2.</b> Cho một danh sách các địa chỉ 32 bit của các <b>từ nhớ</b> được tham chiếu như sau: <b>0x03, 0xb4, 0x2b, 0x02, 0xbf, 0x58, 0xbe, 0x0e, 0xb5, 0x2c, 0xba, 0xfd</b>.</p>
+<p>Đối với mỗi địa chỉ tham chiếu này, hãy xác định địa chỉ dạng nhị phân, trường tag, trường index biết rằng bộ nhớ <b>cache ánh xạ trực tiếp có 8 dòng cache</b> với <b>mỗi dòng có kích thước hai từ nhớ</b>. Đồng thời xác định mỗi tham chiếu là cache hit hay cache miss giả sử rằng bộ nhớ cache ban đầu rỗng. Hãy tính tỉ lệ hit và miss cho chuỗi tham chiếu bộ nhớ này.</p>
+<details><summary>Xem lời giải</summary>
+<p><b>Bước 1 — Chia trường địa chỉ 32 bit (địa chỉ theo TỪ NHỚ — word address):</b></p>
+<ul>
+<li>Mỗi dòng cache chứa <b>2 từ nhớ</b> ⇒ <b>Word offset</b> = log₂(2) = <b>1 bit</b> (bit 0).</li>
+<li>Cache ánh xạ trực tiếp có <b>8 dòng</b> ⇒ <b>Index</b> = log₂(8) = <b>3 bit</b> (bit 3–1).</li>
+<li><b>Tag</b> = 32 − 3 − 1 = <b>28 bit</b> (bit 31–4). Vì mọi địa chỉ trong đề đều ≤ 0xFD (8 bit), 24 bit cao (bit 31–8) đều bằng <code>0</code>; 4 bit thấp của Tag chính là chữ số Hex đầu tiên.</li>
+</ul>
+<div class="fmt"><div class="bits"><span class="f rs" style="--w:16">Tag (28 bit)<small>bit 31–4</small></span><span class="f rt" style="--w:9">Index (3 bit)<small>bit 3–1</small></span><span class="f fn" style="--w:7">Word offset (1 bit)<small>bit 0</small></span></div></div>
+<p class="note">Cách tính nhanh từ địa chỉ từ nhớ W: Block = ⌊W / 2⌋; Index = Block mod 8; Tag = ⌊Block / 8⌋ = ⌊W / 16⌋. Hai từ nhớ kề nhau (2k, 2k+1) nằm cùng một dòng cache.</p>
+
+<p><b>Bước 2 — Bảng truy xuất (ban đầu 8 dòng cache đều rỗng):</b></p>
+<div class="tblwrap" tabindex="0"><table class="sim cache">
+<tr><th>STT</th><th>Hex (Dec)</th><th>Nhị phân (24 số 0 đầu | Tag<sub>4b</sub> · Index · Off)</th><th>Tag</th><th>Index</th><th>Hit/Miss</th><th>Trạng thái dòng cache</th></tr>
+<tr><td>1</td><td class="m">0x03 (3)</td><td class="m">0…0 <b>0000</b> · <b>001</b> · 1</td><td class="m">0x0 (0)</td><td class="m">001 (1)</td><td class="miss">Miss</td><td>Nạp vào dòng 1 (từ 0x02, 0x03)</td></tr>
+<tr><td>2</td><td class="m">0xb4 (180)</td><td class="m">0…0 <b>1011</b> · <b>010</b> · 0</td><td class="m">0xb (11)</td><td class="m">010 (2)</td><td class="miss">Miss</td><td>Nạp vào dòng 2 (từ 0xb4, 0xb5)</td></tr>
+<tr><td>3</td><td class="m">0x2b (43)</td><td class="m">0…0 <b>0010</b> · <b>101</b> · 1</td><td class="m">0x2 (2)</td><td class="m">101 (5)</td><td class="miss">Miss</td><td>Nạp vào dòng 5 (từ 0x2a, 0x2b)</td></tr>
+<tr><td>4</td><td class="m">0x02 (2)</td><td class="m">0…0 <b>0000</b> · <b>001</b> · 0</td><td class="m">0x0 (0)</td><td class="m">001 (1)</td><td class="hit">Hit</td><td>Trùng Tag 0x0 tại dòng 1</td></tr>
+<tr><td>5</td><td class="m">0xbf (191)</td><td class="m">0…0 <b>1011</b> · <b>111</b> · 1</td><td class="m">0xb (11)</td><td class="m">111 (7)</td><td class="miss">Miss</td><td>Nạp vào dòng 7 (từ 0xbe, 0xbf)</td></tr>
+<tr><td>6</td><td class="m">0x58 (88)</td><td class="m">0…0 <b>0101</b> · <b>100</b> · 0</td><td class="m">0x5 (5)</td><td class="m">100 (4)</td><td class="miss">Miss</td><td>Nạp vào dòng 4 (từ 0x58, 0x59)</td></tr>
+<tr><td>7</td><td class="m">0xbe (190)</td><td class="m">0…0 <b>1011</b> · <b>111</b> · 0</td><td class="m">0xb (11)</td><td class="m">111 (7)</td><td class="hit">Hit</td><td>Trùng Tag 0xb tại dòng 7</td></tr>
+<tr><td>8</td><td class="m">0x0e (14)</td><td class="m">0…0 <b>0000</b> · <b>111</b> · 0</td><td class="m">0x0 (0)</td><td class="m">111 (7)</td><td class="miss">Miss</td><td>Dòng 7: thay Tag 0xb bằng 0x0 (0x0e, 0x0f)</td></tr>
+<tr><td>9</td><td class="m">0xb5 (181)</td><td class="m">0…0 <b>1011</b> · <b>010</b> · 1</td><td class="m">0xb (11)</td><td class="m">010 (2)</td><td class="hit">Hit</td><td>Trùng Tag 0xb tại dòng 2</td></tr>
+<tr><td>10</td><td class="m">0x2c (44)</td><td class="m">0…0 <b>0010</b> · <b>110</b> · 0</td><td class="m">0x2 (2)</td><td class="m">110 (6)</td><td class="miss">Miss</td><td>Nạp vào dòng 6 (từ 0x2c, 0x2d)</td></tr>
+<tr><td>11</td><td class="m">0xba (186)</td><td class="m">0…0 <b>1011</b> · <b>101</b> · 0</td><td class="m">0xb (11)</td><td class="m">101 (5)</td><td class="miss">Miss</td><td>Dòng 5: thay Tag 0x2 bằng 0xb (0xba, 0xbb)</td></tr>
+<tr><td>12</td><td class="m">0xfd (253)</td><td class="m">0…0 <b>1111</b> · <b>110</b> · 1</td><td class="m">0xf (15)</td><td class="m">110 (6)</td><td class="miss">Miss</td><td>Dòng 6: thay Tag 0x2 bằng 0xf (0xfc, 0xfd)</td></tr>
+</table></div>
+<p class="simres">Tỉ lệ Hit = 3 / 12 = <b>25%</b> · Tỉ lệ Miss = 9 / 12 = <b>75%</b>.</p>
+<p class="note">Trạng thái cuối của 8 dòng cache: dòng 0 trống · dòng 1: Tag 0x0 (0x02–0x03) · dòng 2: Tag 0xb (0xb4–0xb5) · dòng 3 trống · dòng 4: Tag 0x5 (0x58–0x59) · dòng 5: Tag 0xb (0xba–0xbb) · dòng 6: Tag 0xf (0xfc–0xfd) · dòng 7: Tag 0x0 (0x0e–0x0f).</p>
+</details></div>
+
+<div class="ex"><p class="ex-q"><b>Bài 3.</b> Cho một bộ nhớ cache ánh xạ trực tiếp, các bit của địa chỉ 32 bit được sử dụng để truy xuất bộ nhớ cache này như sau:</p>
+<div class="tblwrap" tabindex="0"><table class="ctrl">
+<tr><th>Tag</th><th>Index</th><th>Offset</th></tr>
+<tr><td>31–10</td><td>9–5</td><td>4–0</td></tr>
+</table></div>
+<p>a. Cho biết kích thước theo từ nhớ của dòng cache?<br>
+b. Bộ nhớ cache có tất cả bao nhiêu dòng cache?<br>
+c. Cho danh sách địa chỉ các <b>byte nhớ</b> được tham chiếu như sau:</p>
+<div class="tblwrap" tabindex="0"><table class="hex">
+<tr><th>Hex</th><td>00</td><td>04</td><td>10</td><td>84</td><td>E8</td><td>A0</td><td>400</td><td>1E</td><td>8C</td><td>C1C</td><td>B4</td><td>884</td></tr>
+<tr><th>Dec</th><td>0</td><td>4</td><td>16</td><td>132</td><td>232</td><td>160</td><td>1024</td><td>30</td><td>140</td><td>3100</td><td>180</td><td>2180</td></tr>
+</table></div>
+<p>Mỗi tham chiếu cho biết các trường tag, index và offset, tham chiếu là một cache hit hay cache miss. Trong trường hợp cache miss, các byte nào được thay thế trong bộ nhớ cache (nếu có).</p>
+<details><summary>Xem lời giải</summary>
+<p><b>a) Kích thước theo từ nhớ của dòng cache:</b></p>
+<ul>
+<li>Trường <b>Offset</b> dùng 5 bit (bit 4–0) ⇒ mỗi dòng cache chứa 2<sup>5</sup> = <b>32 byte</b>.</li>
+<li>Với kiến trúc 32 bit, 1 từ nhớ (word) = 4 byte ⇒ kích thước mỗi dòng cache = 32 / 4 = <b>8 từ nhớ</b>.</li>
+</ul>
+<p><b>b) Số dòng cache:</b></p>
+<ul>
+<li>Trường <b>Index</b> dùng 5 bit (bit 9–5) ⇒ bộ nhớ cache có 2<sup>5</sup> = <b>32 dòng cache</b>.</li>
+<li>(Mở rộng: Tag = 22 bit từ bit 31–10; dung lượng phần dữ liệu cache = 32 dòng × 32 byte = 1024 byte = 1 KB.)</li>
+</ul>
+<p><b>c) Bảng truy xuất 12 địa chỉ byte (ban đầu cache rỗng):</b></p>
+<p class="note">Công thức: Offset = addr mod 32 (5 bit thấp); Block = ⌊addr / 32⌋; Index = Block mod 32 (bit 9–5); Tag = ⌊addr / 1024⌋ (bit 31–10). Mỗi block chứa 32 byte từ <code>Block × 32</code> đến <code>Block × 32 + 31</code>.</p>
+<div class="tblwrap" tabindex="0"><table class="sim cache">
+<tr><th>STT</th><th>Hex (Dec)</th><th>Nhị phân 12 bit thấp (Tag<sub>2b</sub> · Index<sub>5b</sub> · Off<sub>5b</sub>)</th><th>Tag</th><th>Index</th><th>Offset</th><th>Hit/Miss</th><th>Các byte bị thay thế (nếu có) / Block nạp vào</th></tr>
+<tr><td>1</td><td class="m">0x000 (0)</td><td class="m">00 · 00000 · 00000</td><td class="m">0</td><td class="m">0</td><td class="m">0</td><td class="miss">Miss</td><td>Không thay thế (dòng 0 trống). Nạp byte 0–31 (0x00–0x1F)</td></tr>
+<tr><td>2</td><td class="m">0x004 (4)</td><td class="m">00 · 00000 · 00100</td><td class="m">0</td><td class="m">0</td><td class="m">4</td><td class="hit">Hit</td><td>— (nằm trong byte 0–31 tại dòng 0)</td></tr>
+<tr><td>3</td><td class="m">0x010 (16)</td><td class="m">00 · 00000 · 10000</td><td class="m">0</td><td class="m">0</td><td class="m">16</td><td class="hit">Hit</td><td>— (nằm trong byte 0–31 tại dòng 0)</td></tr>
+<tr><td>4</td><td class="m">0x084 (132)</td><td class="m">00 · 00100 · 00100</td><td class="m">0</td><td class="m">4</td><td class="m">4</td><td class="miss">Miss</td><td>Không thay thế (dòng 4 trống). Nạp byte 128–159 (0x80–0x9F)</td></tr>
+<tr><td>5</td><td class="m">0x0E8 (232)</td><td class="m">00 · 00111 · 01000</td><td class="m">0</td><td class="m">7</td><td class="m">8</td><td class="miss">Miss</td><td>Không thay thế (dòng 7 trống). Nạp byte 224–255 (0xE0–0xFF)</td></tr>
+<tr><td>6</td><td class="m">0x0A0 (160)</td><td class="m">00 · 00101 · 00000</td><td class="m">0</td><td class="m">5</td><td class="m">0</td><td class="miss">Miss</td><td>Không thay thế (dòng 5 trống). Nạp byte 160–191 (0xA0–0xBF)</td></tr>
+<tr><td>7</td><td class="m">0x400 (1024)</td><td class="m">01 · 00000 · 00000</td><td class="m">1</td><td class="m">0</td><td class="m">0</td><td class="miss">Miss</td><td><b>Thay byte 0–31 (0x00–0x1F)</b> bằng byte 1024–1055 (0x400–0x41F)</td></tr>
+<tr><td>8</td><td class="m">0x01E (30)</td><td class="m">00 · 00000 · 11110</td><td class="m">0</td><td class="m">0</td><td class="m">30</td><td class="miss">Miss</td><td><b>Thay byte 1024–1055 (0x400–0x41F)</b> bằng byte 0–31 (0x00–0x1F)</td></tr>
+<tr><td>9</td><td class="m">0x08C (140)</td><td class="m">00 · 00100 · 01100</td><td class="m">0</td><td class="m">4</td><td class="m">12</td><td class="hit">Hit</td><td>— (nằm trong byte 128–159 tại dòng 4)</td></tr>
+<tr><td>10</td><td class="m">0xC1C (3100)</td><td class="m">11 · 00000 · 11100</td><td class="m">3</td><td class="m">0</td><td class="m">28</td><td class="miss">Miss</td><td><b>Thay byte 0–31 (0x00–0x1F)</b> bằng byte 3072–3103 (0xC00–0xC1F)</td></tr>
+<tr><td>11</td><td class="m">0x0B4 (180)</td><td class="m">00 · 00101 · 10100</td><td class="m">0</td><td class="m">5</td><td class="m">20</td><td class="hit">Hit</td><td>— (nằm trong byte 160–191 tại dòng 5)</td></tr>
+<tr><td>12</td><td class="m">0x884 (2180)</td><td class="m">10 · 00100 · 00100</td><td class="m">2</td><td class="m">4</td><td class="m">4</td><td class="miss">Miss</td><td><b>Thay byte 128–159 (0x80–0x9F)</b> bằng byte 2176–2207 (0x880–0x89F)</td></tr>
+</table></div>
+<p class="simres">Tổng kết: Hit = 4 / 12 (<b>33,33%</b>), Miss = 8 / 12 (<b>66,67%</b> — gồm 4 miss bắt buộc vào dòng trống và 4 miss xung đột có thay thế).</p>
+</details></div>
+</div>
 </section>
 
 <!-- ============ CÁCH LÀM CÁC DẠNG BÀI ============ -->
@@ -1840,7 +2113,7 @@ Exit:</pre>
   <div><p>Chương 2</p><a href="#methods/m-cexpr">C (biểu thức, mảng) → MIPS</a><a href="#methods/m-cctrl">C (if, while, for) → MIPS</a><a href="#methods/m-enc">Lệnh ↔ mã máy</a></div>
   <div><p>Chương 3</p><a href="#methods/m-ovf">Cộng/trừ 8 bit, tràn số</a><a href="#methods/m-signed">Nhân/chia có dấu</a><a href="#methods/m-tbl">Bảng nhân/chia phần cứng</a><a href="#methods/m-ieee">IEEE 754</a><a href="#methods/m-fp">Phép toán số chấm động</a></div>
   <div><p>Chương 4</p><a href="#methods/m-dp">Datapath đơn chu kỳ</a></div>
-  <div><p>Chương 5–6 (chỉ cuối kì)</p><a href="#methods/m-pipe">Xung đột pipeline</a><a href="#methods/m-loc">Tính cục bộ</a><a href="#methods/m-cache">Cache hit/miss</a></div>
+  <div><p>Chương 5–6 (chỉ cuối kì)</p><a href="#methods/m-pipe-perf">Hiệu năng pipeline (chu kỳ, CPI, chia tầng)</a><a href="#methods/m-pipe">Xung đột pipeline</a><a href="#methods/m-loc">Tính cục bộ</a><a href="#methods/m-cache">Cache: tách bit, hit/miss, thay thế</a></div>
 </nav>
 
 <!-- ===== CHƯƠNG 1 ===== -->
@@ -2062,46 +2335,91 @@ Exit:</pre>
 </article>
 
 <!-- ===== CHƯƠNG 5–6 ===== -->
+<article class="method" id="m-pipe-perf">
+<h3>Hiệu năng pipeline: số chu kỳ, thời gian tầng, CPI ngưng ống</h3>
+<p class="m-tag">Chỉ cuối kì · Bài tập chương 5, bài 1, 2, 4</p>
+<p><b>Ba dạng công thức cần nhớ:</b></p>
+<div class="formula big">
+1. Số chu kỳ tối thiểu (n lệnh, k tầng, không stall): <b>k + n − 1</b><br>
+2. Chu kỳ đồng hồ: không pipeline = <b>Σ t<sub>i</sub></b> · có pipeline = <b>max(t<sub>i</sub>)</b> · latency 1 lệnh pipeline = <b>k × max(t<sub>i</sub>)</b><br>
+3. CPI khi có ngưng ống: <b>CPI<sub>mới</sub> = CPI<sub>gốc</sub> + (tỉ lệ lệnh gây ngưng) × (số chu kỳ ngưng mỗi lần)</b>
+</div>
+<ol class="steps">
+<li><b>Hỏi số chu kỳ tối thiểu (n lệnh, k tầng):</b> lệnh đầu đi qua đủ k tầng tốn k chu kỳ; n − 1 lệnh còn lại mỗi chu kỳ xong 1 lệnh ⇒ tổng <b>k + n − 1</b> chu kỳ (nếu có stall thì cộng thêm số chu kỳ stall).</li>
+<li><b>Cho thời gian 5 công đoạn IF, ID, EX, MEM, WB:</b>
+  <ul>
+  <li>Không pipeline (đơn chu kỳ): chu kỳ = tổng 5 công đoạn = latency lệnh <code>lw</code>.</li>
+  <li>Có pipeline: chu kỳ = công đoạn <b>dài nhất</b>; thời gian thực thi 1 lệnh <code>lw</code> = 5 × chu kỳ pipeline.</li>
+  <li><b>Chia đôi 1 công đoạn:</b> luôn chọn công đoạn <b>dài nhất</b> (t<sub>max</sub> → t<sub>max</sub>/2). Chu kỳ mới = <b>max(các công đoạn còn lại, t<sub>max</sub>/2)</b>.</li>
+  </ul>
+</li>
+<li><b>Hỏi ảnh hưởng lên CPI do lệnh rẽ nhánh (hoặc load‑use):</b> lấy CPI gốc (thường = 1) cộng thêm (tỉ lệ phần trăm × số chu kỳ ngưng mỗi lệnh). Mức tăng CPI (và thời gian chạy) là (CPI<sub>mới</sub> − CPI<sub>gốc</sub>) / CPI<sub>gốc</sub>; thông lượng giảm còn CPI<sub>gốc</sub> / CPI<sub>mới</sub>.</li>
+</ol>
+<div class="warn"><b>Lỗi hay gặp:</b> chia đôi công đoạn dài nhất rồi tưởng chu kỳ mới bằng t<sub>max</sub>/2 (quên công đoạn dài thứ hai trở thành nút cổ chai mới); tính latency lệnh <code>lw</code> trong pipeline bằng tổng 5 tầng thay vì 5 × chu kỳ pipeline; quên đổi tỉ lệ % sang số thập phân khi tính CPI.</div>
+<div class="gen" data-g="pipeperf"><div class="gen-head"><h4>Luyện</h4><select aria-label="Dạng bài pipeline"><option value="">Ngẫu nhiên</option><option value="stage">Thời gian tầng &amp; chia công đoạn</option><option value="cpi">CPI ngưng ống rẽ nhánh</option><option value="cycle">Số chu kỳ &amp; tăng tốc</option></select><button class="btn ghost">Bài mới</button></div><div class="gen-q"></div><details><summary>Xem lời giải</summary><div class="gen-a"></div></details></div>
+</article>
+
 <article class="method" id="m-pipe">
 <h3>Xung đột pipeline (có và không có forwarding)</h3>
-<p class="m-tag">Chỉ cuối kì · Câu 8 đề cuối kì</p>
+<p class="m-tag">Chỉ cuối kì · Bài tập chương 5, bài 3, 5 · Câu 8 đề cuối kì</p>
 <ol class="steps">
 <li>Với mỗi lệnh, ghi <b>thanh ghi đích</b> (add/addi/lw…: thanh ghi đầu; sw, beq: không có) và <b>thanh ghi nguồn</b> (sw: cả hai thanh ghi đều là nguồn).</li>
 <li>Tìm cặp RAW: lệnh sau <b>đọc</b> thanh ghi mà lệnh trước (cách 1 hoặc 2 lệnh) <b>ghi</b>. Cách ≥ 3 lệnh thì không xung đột.</li>
 <li>WAR, WAW (lệnh sau ghi đè thanh ghi lệnh trước đọc/ghi) <b>không</b> gây xung đột trong pipeline MIPS 5 tầng. Nêu ra và nói rõ điều này.</li>
 <li><b>Không forwarding</b>: lệnh dùng phải có ID cùng chu kỳ hoặc sau WB của lệnh ghi. Cách 1 lệnh ⇒ 2 stall; cách 2 lệnh ⇒ 1 stall.</li>
-<li><b>Có forwarding</b>: ALU → lệnh sau: 0 stall (EX→EX). lw → lệnh dùng ngay sau: vẫn <b>1 stall</b> (load‑use, MEM→EX).</li>
+<li><b>Có forwarding</b>: ALU → lệnh sau: 0 stall (EX→EX nếu liền kề, MEM→EX nếu cách 1 lệnh). <code>lw</code> → lệnh dùng ngay sau: vẫn <b>1 stall</b> (load‑use, MEM→EX); <code>lw</code> → lệnh dùng cách 1 lệnh: 0 stall (MEM→EX).</li>
 <li>Vẽ giản đồ IF ID EX MEM WB có chèn stall cho cả hai trường hợp; tổng chu kỳ = 5 + (n − 1) + số stall.</li>
 <li>Nêu cách giải quyết: chèn stall/nop; forwarding; sắp xếp lại lệnh độc lập (chỉ khi không đổi kết quả). Xung đột cấu trúc: tách bộ nhớ lệnh/dữ liệu. Xung đột điều khiển (có beq/j): stall hoặc dự đoán nhánh.</li>
 </ol>
-<div class="warn"><b>Lỗi hay gặp:</b> coi WAW/WAR là xung đột; nói có forwarding thì hết stall (quên load‑use); chỉ làm một trường hợp.</div>
+<p><b>Phân loại nhanh một chuỗi lệnh (như Bài 3 Chương 5):</b></p>
+<div class="tblwrap" tabindex="0"><table>
+<tr><th>Kết luận</th><th>Điều kiện nhận diện</th></tr>
+<tr><td><b>Phải bị ngưng ống</b> (dù có forwarding)</td><td>Có <code>lw</code> và lệnh <b>ngay liền sau</b> đọc thanh ghi đích của <code>lw</code> (load‑use).</td></tr>
+<tr><td><b>Tránh ngưng chỉ bằng forwarding</b></td><td>Không có load‑use liền kề, nhưng có ít nhất 1 cặp RAW cách 1 hoặc 2 lệnh (ALU→sau, hoặc <code>lw</code> cách 1 lệnh).</td></tr>
+<tr><td><b>Không cần ngưng, không cần forwarding</b></td><td>Không có cặp RAW nào cách ≤ 2 lệnh (mọi lệnh độc lập, hoặc chỉ có WAW/WAR).</td></tr>
+</table></div>
+<div class="warn"><b>Lỗi hay gặp:</b> coi WAW/WAR là xung đột; nói có forwarding thì hết stall (quên load‑use); chỉ làm một trường hợp; nhầm cặp RAW cách 1 lệnh với không xung đột khi không có forwarding.</div>
 <div class="gen" data-g="8"><div class="gen-head"><h4>Luyện</h4><button class="btn ghost">Bài mới</button></div><div class="gen-q"></div><details><summary>Xem lời giải</summary><div class="gen-a"></div></details></div>
 </article>
 
 <article class="method" id="m-loc">
 <h3>Tính cục bộ trong vòng lặp</h3>
-<p class="m-tag">Chỉ cuối kì · Câu 1 đề cuối kì</p>
+<p class="m-tag">Chỉ cuối kì · Bài tập chương 6, bài 1 · Câu 1 đề cuối kì</p>
 <ol class="steps">
+<li><b>Nếu đề hỏi số phần tử trong 1 dòng cache:</b> chia kích thước dòng cache (byte) cho kích thước 1 phần tử (số nguyên 32 bit = 4 byte ⇒ dòng 16 byte chứa 4 phần tử).</li>
 <li>Viết định nghĩa hai loại cục bộ (thời gian: vị trí vừa dùng sẽ dùng lại sớm; không gian: vị trí lân cận sẽ được dùng).</li>
-<li><b>Cục bộ thời gian</b>: biến đếm vòng lặp (i, j), biến tích lũy (sum), và phần tử mảng có chỉ số <b>không đổi trong vòng lặp trong</b> (ví dụ A[i][0] khi vòng trong chạy j).</li>
-<li><b>Cục bộ không gian</b>: phần tử mảng có <b>chỉ số cuối</b> là biến của vòng lặp trong, tăng dần (A[x][j], B[0][j]), vì mảng lưu theo dòng nên các phần tử liền kề.</li>
-<li>Phần tử có <b>chỉ số đầu</b> thay đổi theo vòng trong (A[j][i]) nhảy cả một dòng mỗi lần ⇒ <b>không</b> có cục bộ không gian.</li>
+<li><b>Cục bộ thời gian</b>: biến đếm vòng lặp (i, j), biến tích lũy (sum), và phần tử mảng có chỉ số <b>không đổi trong vòng lặp trong</b> (ví dụ B[I][0] khi vòng trong chạy J).</li>
+<li><b>Cục bộ không gian</b>: phần tử mảng có <b>chỉ số cuối</b> là biến của vòng lặp trong, tăng dần (A[I][J], B[0][j]), vì mảng C lưu theo dòng (row‑major) nên các phần tử liền kề.</li>
+<li>Phần tử có <b>chỉ số đầu</b> thay đổi theo vòng trong (A[J][I]) nhảy cả một dòng mỗi lần ⇒ <b>không</b> có cục bộ không gian.</li>
 </ol>
 <div class="gen" data-g="1"><div class="gen-head"><h4>Luyện</h4><button class="btn ghost">Bài mới</button></div><div class="gen-q"></div><details><summary>Xem lời giải</summary><div class="gen-a"></div></details></div>
 </article>
 
 <article class="method" id="m-cache">
-<h3>Cache: chia địa chỉ, bảng hit/miss</h3>
-<p class="m-tag">Chỉ cuối kì</p>
+<h3>Cache: tách trường địa chỉ, bảng hit/miss và thay thế</h3>
+<p class="m-tag">Chỉ cuối kì · Bài tập chương 6, bài 2–3</p>
+<p><b>Đọc kỹ đề xem địa chỉ là theo BYTE hay theo TỪ NHỚ (word):</b></p>
+<div class="tblwrap" tabindex="0"><table>
+<tr><th>Kiểu đề</th><th>Tách bit địa chỉ 32 bit</th><th>Tính nhanh Block, Index, Tag</th></tr>
+<tr><td><b>Địa chỉ BYTE</b> (mặc định)</td><td>Offset = log₂(byte/dòng)<br>Index = log₂(số tập)<br>Tag = 32 − Index − Offset</td><td>Block = ⌊addr / (byte/dòng)⌋<br>Tập/Dòng = Block mod số tập<br>Tag = ⌊Block / số tập⌋</td></tr>
+<tr><td><b>Địa chỉ TỪ NHỚ (word)</b><br><i>(Bài 2 Ch.6)</i></td><td>Word offset = log₂(từ/dòng) <i>(không có 2 bit byte offset)</i><br>Index = log₂(số dòng)<br>Tag = 32 − Index − Word offset</td><td>Block = ⌊word_addr / (từ/dòng)⌋<br>Dòng = Block mod số dòng<br>Tag = ⌊Block / số dòng⌋</td></tr>
+<tr><td><b>Cho sẵn bảng bit Tag | Index | Offset</b><br><i>(Bài 3 Ch.6)</i></td><td>Từ số bit Offset = m ⇒ kích thước dòng = <b>2<sup>m</sup> byte</b> = <b>2<sup>m</sup> / 4 từ nhớ</b>.<br>Từ số bit Index = n ⇒ số dòng = <b>2<sup>n</sup></b>.</td><td>Cắt trực tiếp từ nhị phân của địa chỉ:<br>Offset = addr mod 2<sup>m</sup><br>Index = ⌊addr / 2<sup>m</sup>⌋ mod 2<sup>n</sup><br>Tag = ⌊addr / 2<sup>m+n</sup>⌋</td></tr>
+</table></div>
 <ol class="steps">
-<li>Số tập = số dòng / số đường (trực tiếp: số tập = số dòng; toàn phần: 1 tập).</li>
-<li>Offset = log₂(byte mỗi dòng); index = log₂(số tập); tag = số bit địa chỉ − offset − index.</li>
-<li>Với mỗi địa chỉ: block = ⌊địa chỉ / byte mỗi dòng⌋; tập = block mod số tập.</li>
-<li>Lập bảng: địa chỉ, block, tập, hit/miss, nội dung các tập sau truy xuất. Tập còn chỗ trống thì nạp vào; đầy thì thay theo chính sách (LRU: đuổi block lâu chưa dùng nhất).</li>
-<li>Hit rate = số hit / tổng truy xuất; miss rate = 1 − hit rate.</li>
+<li>Xác định số tập = số dòng / số đường (ánh xạ trực tiếp: 1 đường ⇒ số tập = số dòng; toàn phần: 1 tập).</li>
+<li>Tính số bit Offset, Index, Tag (hoặc suy ngược kích thước dòng &amp; số dòng nếu đề cho sẵn bảng bit).</li>
+<li>Đổi từng địa chỉ sang nhị phân (hoặc dùng phép chia nguyên/mod) để lấy Tag, Index, Offset.</li>
+<li>Lập bảng truy xuất theo thứ tự (cache ban đầu rỗng):
+  <ul>
+  <li>Nếu dòng/tập đã có đúng <b>Tag</b> đó ⇒ <b>Hit</b> (cập nhật thời điểm dùng nếu là LRU).</li>
+  <li>Nếu chưa có ⇒ <b>Miss</b>: nếu còn ô trống thì nạp mới (<i>không có byte nào bị thay thế</i>); nếu đã đầy thì <b>thay thế</b> block cũ (trực tiếp: thay ngay dòng đó; liên kết tập hợp: thay theo LRU/FIFO).</li>
+  </ul>
+</li>
+<li><b>Xác định các byte bị thay thế (khi đề hỏi):</b> block <code>b</code> chứa dải byte từ <code>b × B</code> đến <code>b × B + B − 1</code> (với B = byte/dòng). Miss vào dòng trống ⇒ <i>không có byte nào bị thay thế</i>; miss đè lên block cũ <code>b<sub>cũ</sub></code> ⇒ các byte bị thay thế là <code>b<sub>cũ</sub>×B … b<sub>cũ</sub>×B + B − 1</code>.</li>
+<li>Hit rate = số hit / tổng truy xuất; Miss rate = 1 − Hit rate.</li>
 </ol>
-<div class="warn"><b>Lỗi hay gặp:</b> tính tập theo địa chỉ byte thay vì block; LRU quên cập nhật thứ tự khi hit; hai địa chỉ khác nhau nhưng cùng block thì lần sau là hit.</div>
-<div class="gen" data-g="cache"><div class="gen-head"><h4>Luyện</h4><button class="btn ghost">Bài mới</button></div><div class="gen-q"></div><details><summary>Xem lời giải</summary><div class="gen-a"></div></details></div>
+<div class="warn"><b>Lỗi hay gặp:</b> nhầm địa chỉ từ nhớ thành địa chỉ byte (dư 2 bit byte offset); quên đổi byte sang từ nhớ (chia 4) ở câu hỏi kích thước dòng; khi miss vào dòng trống lại ghi nhầm là có thay thế; tính tập theo địa chỉ byte thay vì Block.</div>
+<div class="gen" data-g="cache"><div class="gen-head"><h4>Luyện</h4><select aria-label="Dạng bài cache"><option value="">Ngẫu nhiên</option><option value="byte">Địa chỉ byte (LRU / DM / FA)</option><option value="word">Địa chỉ từ nhớ (Word address)</option><option value="bits">Cho bảng bit Tag–Index–Offset</option></select><button class="btn ghost">Bài mới</button></div><div class="gen-q"></div><details><summary>Xem lời giải</summary><div class="gen-a"></div></details></div>
 </article>
 </section>
 
@@ -2959,7 +3277,7 @@ var EXAM = (function () {
     else if (op === 'beq' || op === 'bne') { o.src = [a[0], a[1]]; }
     else if (/^(addi|andi|ori|slti|sll|srl)$/.test(op)) { o.dst = a[0]; o.src = [a[1]]; }
     else { o.dst = a[0]; o.src = [a[1], a[2]]; }
-    o.src = o.src.filter(function (r) { return r !== '$zero' && r !== '$0'; });
+    o.src = o.src.filter(function (r, i, arr) { return r !== '$zero' && r !== '$0' && arr.indexOf(r) === i; });
     return o;
   }
   function schedule(ins, fwd) {
@@ -3250,26 +3568,118 @@ var EXAM2 = (function () {
     return { q: '<p>Thực hiện phép toán số chấm động (trình bày theo các bước của giải thuật): <b>' + vn(a) + ' ' + op + ' ' + (b < 0 ? '(' + vn(b) + ')' : vn(b)) + '</b></p>', a: h, res: res, a0: a, b0: b, op: op };
   }
 
+  /* ---------- Hiệu năng Pipeline (chu kỳ, tầng, CPI nhánh) ---------- */
+  function genPipePerf(forceKind) {
+    var kind = forceKind || pick(['stage', 'cpi', 'cycle']);
+    if (kind === 'stage') {
+      var names = ['IF', 'ID', 'EX', 'MEM', 'WB'], vals;
+      do {
+        vals = names.map(function () { return pick([100, 150, 200, 250, 300, 350, 400, 450, 500]); });
+        var sorted = vals.slice().sort(function (a, b) { return b - a; });
+      } while (sorted[0] === sorted[1] || sorted[0] % 20 !== 0);
+      var sum = vals.reduce(function (a, b) { return a + b; }, 0);
+      var maxV = Math.max.apply(null, vals), maxI = vals.indexOf(maxV);
+      var splitVals = vals.slice(); splitVals[maxI] = maxV / 2; splitVals.push(maxV / 2);
+      var newClk = Math.max.apply(null, splitVals);
+      var tbl = '<div class="tblwrap" tabindex="0"><table class="ctrl"><tr>' + names.map(function (n) { return '<th>' + n + '</th>'; }).join('') + '</tr><tr>' + vals.map(function (v) { return '<td>' + v + ' ps</td>'; }).join('') + '</tr></table></div>';
+      var q = '<p>Cho thời gian các công đoạn thực thi lệnh trên MIPS 5 tầng như sau:</p>' + tbl +
+        '<p>a) Chu kỳ đồng hồ khi không có ống dẫn và khi có ống dẫn?<br>b) Thời gian thực thi lệnh <code>lw</code> trong cả hai trường hợp?<br>c) Nếu được chia đôi 1 công đoạn thành hai công đoạn có thời gian bằng một nửa, nên chọn công đoạn nào và chu kỳ đồng hồ pipeline mới là bao nhiêu?</p>';
+      var a = '<p><b>a) Chu kỳ đồng hồ:</b> không ống dẫn = ' + vals.join(' + ') + ' = <b>' + sum + ' ps</b>; có ống dẫn = max(' + vals.join(', ') + ') = <b>' + maxV + ' ps</b> (' + names[maxI] + ').</p>' +
+        '<p><b>b) Thời gian thực thi <code>lw</code></b> (dùng đủ 5 tầng): không ống dẫn = <b>' + sum + ' ps</b>; có ống dẫn = 5 × ' + maxV + ' = <b>' + (5 * maxV) + ' ps</b>.</p>' +
+        '<p><b>c) Chia đôi công đoạn:</b> chọn công đoạn dài nhất là <b>' + names[maxI] + ' (' + maxV + ' ps → 2 công đoạn ' + (maxV / 2) + ' ps)</b>. Các công đoạn mới: ' + splitVals.map(function (v) { return v + ' ps'; }).join(', ') + ' ⇒ chu kỳ đồng hồ pipeline mới = <b>' + newClk + ' ps</b>.</p>';
+      return { q: q, a: a };
+    }
+    if (kind === 'cpi') {
+      var pct = pick([10, 12, 15, 17, 20, 22, 25]), stall = pick([1, 1, 2, 3]);
+      var cpi = 1 + (pct / 100) * stall, inc = (cpi - 1) * 100, perfRatio = 100 / cpi;
+      var q2 = '<p>Trong một bộ xử lý pipeline, các lệnh bình thường có CPI = 1. Lệnh rẽ nhánh chiếm <b>' + pct + '%</b> tổng số lệnh thực thi, và mỗi lệnh rẽ nhánh gây ra <b>' + stall + ' chu kỳ ngưng ống</b>. Hãy tính CPI mới và đánh giá ảnh hưởng đến hiệu suất.</p>';
+      var a2 = '<p>CPI<sub>mới</sub> = 1 + ' + vn(pct / 100) + ' × ' + stall + ' = <b>' + vn(cpi) + '</b> (tương đương ' + vn(1 - pct / 100) + ' × 1 + ' + vn(pct / 100) + ' × ' + (1 + stall) + ').</p>' +
+        '<p>Ảnh hưởng: CPI tăng thêm <b>' + vn(cpi - 1) + '</b> chu kỳ/lệnh (tăng <b>' + vn(inc, 4) + '%</b>), thời gian thực thi tăng ' + vn(inc, 4) + '%, thông lượng giảm còn 1 / ' + vn(cpi) + ' ≈ <b>' + vn(perfRatio, 4) + '%</b> so với lý tưởng.</p>';
+      return { q: q2, a: a2 };
+    }
+    var k = pick([4, 5, 5, 6, 8]), n = pick([20, 50, 100, 500, 1000]), tSingle = pick([600, 800, 1000, 1200]), tPipe = pick([150, 200, 250]);
+    if (tPipe * k < tSingle) tPipe = Math.ceil(tSingle / k / 50) * 50;
+    var cyc = k + n - 1, totPipe = cyc * tPipe, totSingle = n * tSingle, sp = totSingle / totPipe;
+    var q3 = '<p>Bộ xử lý đơn chu kỳ mất <b>' + tSingle + ' ps/lệnh</b>; phiên bản pipeline có <b>' + k + ' tầng</b> với chu kỳ đồng hồ <b>' + tPipe + ' ps</b>. Khi chạy <b>' + vn(n) + ' lệnh</b> (lý tưởng, không stall), tính số chu kỳ tối thiểu trên pipeline, tổng thời gian thực thi mỗi cách và hệ số tăng tốc?</p>';
+    var a3 = '<p>Số chu kỳ tối thiểu trên pipeline: k + n − 1 = ' + k + ' + ' + vn(n) + ' − 1 = <b>' + vn(cyc) + ' chu kỳ</b>.</p>' +
+      '<p>Thời gian không pipeline: ' + vn(n) + ' × ' + tSingle + ' = <b>' + vn(totSingle) + ' ps</b>.</p>' +
+      '<p>Thời gian có pipeline: ' + vn(cyc) + ' × ' + tPipe + ' = <b>' + vn(totPipe) + ' ps</b>.</p>' +
+      '<p>Hệ số tăng tốc (speed‑up) = ' + vn(totSingle) + ' / ' + vn(totPipe) + ' ≈ <b>' + vn(sp, 4) + ' lần</b> (tiến tới ' + vn(tSingle / tPipe, 4) + ' khi n → ∞).</p>';
+    return { q: q3, a: a3 };
+  }
+
   /* ---------- Cache ---------- */
   function log2(x) { return Math.round(Math.log2(x)); }
-  function genCache() {
-    var lines = pick([4, 4, 8]), block = pick([4, 8, 16, 16, 32]), ways = pick([1, 2, 2, lines]);
-    var sets = lines / ways, nb = rnd(3, 5), blocks = [];
+  function genCache(forceKind) {
+    var mode = forceKind || pick(['byte', 'word', 'bits']);
+    if (mode === 'word') {
+      var lines = pick([4, 8]), wpl = pick([2, 2, 4]), off = log2(wpl), idx = log2(lines), tagBits = 32 - off - idx;
+      var tags = [0, 1, 2, 5, 11, 15], idxs = [], seq = [];
+      for (var i = 0; i < Math.min(lines, 4); i++) idxs.push(rnd(0, lines - 1));
+      var pairs = [];
+      for (var p = 0; p < 5; p++) pairs.push({ t: pick(tags), idx: pick(idxs) });
+      for (var k = 0; k < 10; k++) { var pr = pick(pairs); seq.push((pr.t << (idx + off)) | (pr.idx << off) | rnd(0, wpl - 1)); }
+      var hexLen = (15 << (idx + off)) > 255 ? 3 : 2, bitW = hexLen * 4;
+      var qW = '<p>Cho chuỗi địa chỉ 32 bit của các <b>từ nhớ</b> (word address): <b>' + seq.map(function (v) { return '0x' + v.toString(16).padStart(hexLen, '0'); }).join(', ') + '</b>.</p>' +
+        '<p>Cache ánh xạ trực tiếp có <b>' + lines + ' dòng</b>, mỗi dòng <b>' + wpl + ' từ nhớ</b>, ban đầu rỗng. Xác định địa chỉ nhị phân, Tag, Index, Hit/Miss cho từng truy xuất và tính tỉ lệ Hit/Miss.</p>';
+      var c = Array(lines).fill(null), hits = 0, rows = '';
+      seq.forEach(function (w, stt) {
+        var bStr = w.toString(2).padStart(bitW, '0'), o = w & ((1 << off) - 1), ix = (w >> off) & ((1 << idx) - 1), tg = w >> (off + idx);
+        var hit = c[ix] === tg, prev = c[ix];
+        if (hit) hits++; else c[ix] = tg;
+        var bTag = bStr.slice(0, bitW - off - idx), bIdx = bStr.slice(bitW - off - idx, bitW - off), bOff = bStr.slice(bitW - off);
+        rows += '<tr><td>' + (stt + 1) + '</td><td class="m">0x' + w.toString(16).padStart(hexLen, '0') + ' (' + w + ')</td><td class="m">0…0 <b>' + bTag + '</b>·<b>' + bIdx + '</b>·' + bOff + '</td><td class="m">0x' + tg.toString(16) + ' (' + tg + ')</td><td class="m">' + ix + '</td><td class="' + (hit ? 'hit' : 'miss') + '">' + (hit ? 'Hit' : 'Miss') + '</td><td>' + (hit ? 'Trùng Tag tại dòng ' + ix : (prev === null ? 'Nạp vào dòng ' + ix : 'Dòng ' + ix + ': thay Tag 0x' + prev.toString(16) + ' → 0x' + tg.toString(16))) + '</td></tr>';
+      });
+      var hr = hits / seq.length * 100;
+      var aW = '<p>Địa chỉ từ nhớ: Word offset = log₂' + wpl + ' = <b>' + off + ' bit</b>; Index = log₂' + lines + ' = <b>' + idx + ' bit</b>; Tag = 32 − ' + idx + ' − ' + off + ' = <b>' + tagBits + ' bit</b>.</p>' +
+        '<div class="tblwrap" tabindex="0"><table class="sim cache"><tr><th>#</th><th>Hex (Dec)</th><th>Nhị phân (Tag·Idx·Off)</th><th>Tag</th><th>Index</th><th>Hit/Miss</th><th>Ghi chú</th></tr>' + rows + '</table></div>' +
+        '<p class="simres">Hit = ' + hits + '/' + seq.length + ' (' + (+hr.toFixed(2)) + '%), Miss = ' + (seq.length - hits) + '/' + seq.length + ' (' + (+(100 - hr).toFixed(2)) + '%).</p>';
+      return { q: qW, a: aW };
+    }
+    if (mode === 'bits') {
+      var offB = pick([4, 5]), idxB = pick([4, 5]), blkB = 1 << offB, linesB = 1 << idxB;
+      var tagLo = offB + idxB, idxHi = tagLo - 1, offHi = offB - 1;
+      var chosenIdx = [0, pick([1, 2, 3, 4]), pick([5, 6, 7])];
+      var seqB = [];
+      for (var m = 0; m < 8; m++) {
+        var ixB = pick(chosenIdx), tgB = pick([0, 0, 1, 2]), oB = rnd(0, blkB / 4 - 1) * 4;
+        seqB.push((tgB << tagLo) | (ixB << offB) | oB);
+      }
+      var qB = '<p>Cho bộ nhớ cache ánh xạ trực tiếp có phân chia bit địa chỉ 32 bit như sau:</p>' +
+        '<div class="tblwrap" tabindex="0"><table class="ctrl"><tr><th>Tag</th><th>Index</th><th>Offset</th></tr><tr><td>31–' + tagLo + '</td><td>' + idxHi + '–' + offB + '</td><td>' + offHi + '–0</td></tr></table></div>' +
+        '<p>a) Kích thước theo từ nhớ (4 byte) của dòng cache? b) Số dòng cache? c) Với chuỗi địa chỉ byte: <b>' + seqB.map(function (v) { return '0x' + v.toString(16).toUpperCase() + ' (' + v + ')'; }).join(', ') + '</b>, tìm Tag, Index, Offset, Hit/Miss và các byte bị thay thế (nếu có).</p>';
+      var cB = Array(linesB).fill(null), hitsB = 0, rowsB = '';
+      seqB.forEach(function (a, stt) {
+        var o = a & (blkB - 1), ix = (a >> offB) & (linesB - 1), tg = a >>> tagLo, blk = a >>> offB;
+        var lo = blk * blkB, hi = lo + blkB - 1;
+        var hit = cB[ix] !== null && cB[ix].tg === tg, old = cB[ix];
+        if (hit) hitsB++; else cB[ix] = { tg: tg, lo: lo, hi: hi };
+        rowsB += '<tr><td>' + (stt + 1) + '</td><td class="m">0x' + a.toString(16).toUpperCase() + ' (' + a + ')</td><td class="m">' + tg + '</td><td class="m">' + ix + '</td><td class="m">' + o + '</td><td class="' + (hit ? 'hit' : 'miss') + '">' + (hit ? 'Hit' : 'Miss') + '</td><td>' + (hit ? '—' : (old ? '<b>Thay byte ' + old.lo + '–' + old.hi + '</b> bằng ' + lo + '–' + hi : 'Dòng ' + ix + ' trống; nạp byte ' + lo + '–' + hi)) + '</td></tr>';
+      });
+      var hrB = hitsB / seqB.length * 100;
+      var aB = '<p><b>a)</b> Offset ' + offB + ' bit ⇒ dòng cache = 2<sup>' + offB + '</sup> = ' + blkB + ' byte = <b>' + (blkB / 4) + ' từ nhớ</b>.</p>' +
+        '<p><b>b)</b> Index ' + idxB + ' bit ⇒ 2<sup>' + idxB + '</sup> = <b>' + linesB + ' dòng cache</b>.</p>' +
+        '<p><b>c)</b> Bảng truy xuất:</p><div class="tblwrap" tabindex="0"><table class="sim cache"><tr><th>#</th><th>Hex (Dec)</th><th>Tag</th><th>Index</th><th>Offset</th><th>Hit/Miss</th><th>Các byte bị thay thế / Nạp mới</th></tr>' + rowsB + '</table></div>' +
+        '<p class="simres">Hit = ' + hitsB + '/' + seqB.length + ' (' + (+hrB.toFixed(2)) + '%), Miss = ' + (seqB.length - hitsB) + '/' + seqB.length + ' (' + (+(100 - hrB).toFixed(2)) + '%).</p>';
+      return { q: qB, a: aB };
+    }
+    var lines2 = pick([4, 4, 8]), block = pick([4, 8, 16, 16, 32]), ways = pick([1, 2, 2, lines2]);
+    var sets = lines2 / ways, nb = rnd(3, 5), blocks = [];
     var base = rnd(0, 3);
-    for (var k = 0; k < nb; k++) blocks.push(base + k * pick([sets, sets, 1, 2 * sets]));
+    for (var k3 = 0; k3 < nb; k3++) blocks.push(base + k3 * pick([sets, sets, 1, 2 * sets]));
     blocks = blocks.filter(function (v, i, s) { return s.indexOf(v) === i; });
-    var seq = [];
-    for (var k2 = 0; k2 < rnd(8, 10); k2++) { var bk = pick(blocks); seq.push(bk * block + rnd(0, block - 1)); }
-    var kind = ways === 1 ? 'ánh xạ trực tiếp' : (sets === 1 ? 'liên kết toàn phần' : 'liên kết tập hợp ' + ways + ' đường');
-    var off = log2(block), idx = log2(sets), tag = 32 - off - idx;
-    var q = '<p>Cache ' + kind + ', ' + lines + ' dòng, mỗi dòng ' + block + ' byte, thay thế LRU, ban đầu trống. Địa chỉ 32 bit. Chuỗi địa chỉ byte truy xuất: <b>' + seq.join(', ') + '</b>.</p><p>a) Số bit tag, index, offset? b) Lập bảng hit/miss, tính tỉ lệ hit, trạng thái cache cuối cùng.</p>';
-    var a = '<p><b>a)</b> Số tập = ' + lines + ' / ' + ways + ' = ' + sets + '. Offset = log₂' + block + ' = ' + off + ' bit; index = log₂' + sets + ' = ' + idx + ' bit; tag = 32 − ' + off + ' − ' + idx + ' = ' + tag + ' bit.</p>' +
+    var seq2 = [];
+    for (var k2 = 0; k2 < rnd(8, 10); k2++) { var bk = pick(blocks); seq2.push(bk * block + rnd(0, block - 1)); }
+    var kind2 = ways === 1 ? 'ánh xạ trực tiếp' : (sets === 1 ? 'liên kết toàn phần' : 'liên kết tập hợp ' + ways + ' đường');
+    var off2 = log2(block), idx2 = log2(sets), tag2 = 32 - off2 - idx2;
+    var q = '<p>Cache ' + kind2 + ', ' + lines2 + ' dòng, mỗi dòng ' + block + ' byte, thay thế LRU, ban đầu trống. Địa chỉ 32 bit. Chuỗi địa chỉ byte truy xuất: <b>' + seq2.join(', ') + '</b>.</p><p>a) Số bit tag, index, offset? b) Lập bảng hit/miss, tính tỉ lệ hit, trạng thái cache cuối cùng.</p>';
+    var a = '<p><b>a)</b> Số tập = ' + lines2 + ' / ' + ways + ' = ' + sets + '. Offset = log₂' + block + ' = ' + off2 + ' bit; index = log₂' + sets + ' = ' + idx2 + ' bit; tag = 32 − ' + off2 + ' − ' + idx2 + ' = ' + tag2 + ' bit.</p>' +
       '<p><b>b)</b> Block = ⌊địa chỉ / ' + block + '⌋; ' + (sets === 1 ? 'block đặt vào dòng bất kỳ.' : (ways === 1 ? 'dòng' : 'tập') + ' = block mod ' + sets + '.') + '</p>' +
-      CACHE.render(CACHE.run(lines, block, ways, seq, 'LRU'));
+      CACHE.render(CACHE.run(lines2, block, ways, seq2, 'LRU'));
     return { q: q, a: a };
   }
 
-  return { genFrame: genFrame, genArray: genArray, genSigned: genSigned, genFP: genFP, genCache: genCache, bstr: bstr };
+  return { genFrame: genFrame, genArray: genArray, genSigned: genSigned, genFP: genFP, genPipePerf: genPipePerf, genCache: genCache, bstr: bstr };
 })();
 
 
@@ -3301,11 +3711,13 @@ var EXAM2 = (function () {
 
   /* ---- tabs ---- */
   $$('.tabs').forEach(function(t){
+    $$('.tab', t).forEach(function(x){ x.setAttribute('role', 'tab'); x.setAttribute('aria-selected', x.classList.contains('on') ? 'true' : 'false'); });
     t.addEventListener('click', function(e){
       var btn = e.target.closest('.tab'); if (!btn) return;
       var sec = t.parentNode;
-      $$('.tab', t).forEach(function(x){ x.classList.toggle('on', x === btn); });
+      $$('.tab', t).forEach(function(x){ var on = x === btn; x.classList.toggle('on', on); x.setAttribute('aria-selected', on ? 'true' : 'false'); });
       $$('.pane', sec).forEach(function(p){ p.classList.toggle('on', p.dataset.p === btn.dataset.t); });
+      if (btn.scrollIntoView) btn.scrollIntoView({block:'nearest', inline:'nearest'});
     });
   });
 
@@ -3459,7 +3871,9 @@ var EXAM2 = (function () {
       3: E.genIEEE, 4: E.genPerf,
       5: function(sel){ return E.cToMips(E.genC(sel)); },
       6: E.genEnc, 7: E.genOvf, 8: E.genPipe, 9: E.genDp,
-      frame: EXAM2.genFrame, arr: EXAM2.genArray, signed: EXAM2.genSigned, cache: EXAM2.genCache,
+      frame: EXAM2.genFrame, arr: EXAM2.genArray, signed: EXAM2.genSigned,
+      pipeperf: function(sel){ return EXAM2.genPipePerf(sel || undefined); },
+      cache: function(sel){ return EXAM2.genCache(sel || undefined); },
       fp: function(sel){ return EXAM2.genFP(sel || undefined); }
     };
     $$('.gen').forEach(function(g){
@@ -3481,6 +3895,9 @@ var EXAM2 = (function () {
     $$('.hw-dp').forEach(function(el){
       var mem = {}; if (el.dataset.mem) { var p = el.dataset.mem.split(':'); mem[+p[0]] = +p[1]; }
       el.innerHTML = E.dpSolve(parseInt(el.dataset.w, 16) >>> 0, RG, mem).a;
+    });
+    $$('.hw-pipe').forEach(function(el){
+      el.innerHTML = E.pipeSolve(el.dataset.lines.split('|')).a;
     });
   })();
 
